@@ -153,11 +153,6 @@ export function Login({ onLoginSuccess }: LoginProps) {
 
   return (
     <div className="login-container">
-      <div className="login-backdrop-blobs">
-        <div className="blob blob-1"></div>
-        <div className="blob blob-2"></div>
-      </div>
-
       <div className="login-card">
         <header className="login-card__header">
           <h2 className="login-card__title">Yoyo Track</h2>
@@ -183,7 +178,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
         {newGeneratedToken && (
           <div className="login-token-reveal">
             <p className="login-token-reveal__warning">
-              ⚠️ <strong>¡IMPORTANTE! Guarda tu nuevo código maestro:</strong>
+              <strong>Guarda tu nuevo código maestro</strong>
             </p>
             <div className="login-token-reveal__box">
               <code>{newGeneratedToken}</code>

@@ -424,18 +424,24 @@ export function ProductList({
                   <thead>
                     <tr>
                       <th>Nombre</th>
-                      <th>Cantidad</th>
-                      <th>Precio</th>
-                      <th>Acciones</th>
+                      <th className="product-list__col--num">Cantidad</th>
+                      <th className="product-list__col--num">Precio</th>
+                      <th className="product-list__col--actions">Acciones</th>
                     </tr>
                   </thead>
                   <tbody>
                     {products.map((productItem, index) => (
                       <tr key={productItem.id ?? productItem.name}>
-                        <td data-label="Nombre">{productItem.name}</td>
-                        <td data-label="Cantidad">{productItem.quantity}</td>
-                        <td data-label="Precio">{formatCurrency(productItem.price)}</td>
-                        <td data-label="Acciones">
+                        <td data-label="Nombre" className="product-list__cell-primary">
+                          {productItem.name}
+                        </td>
+                        <td data-label="Cantidad" className="product-list__col--num">
+                          {productItem.quantity}
+                        </td>
+                        <td data-label="Precio" className="product-list__col--num">
+                          {formatCurrency(productItem.price)}
+                        </td>
+                        <td data-label="Acciones" className="product-list__col--actions">
                           <div className="product-list__row-actions">
                             <button
                               type="button"
@@ -528,10 +534,10 @@ export function ProductList({
                     <tr>
                       <th>Cliente</th>
                       <th>Productos</th>
-                      <th>Consumido</th>
-                      <th>Abonado</th>
-                      <th>Saldo pendiente</th>
-                      <th>Acciones</th>
+                      <th className="product-list__col--num">Consumido</th>
+                      <th className="product-list__col--num">Abonado</th>
+                      <th className="product-list__col--num">Saldo pendiente</th>
+                      <th className="product-list__col--actions">Acciones</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -542,7 +548,9 @@ export function ProductList({
 
                       return (
                         <tr key={getDebtRecordKey(debt)}>
-                          <td data-label="Cliente">{debt.client}</td>
+                          <td data-label="Cliente" className="product-list__cell-primary">
+                            {debt.client}
+                          </td>
                           <td data-label="Productos">
                             <div className="product-list__chips-container">
                               {debt.products.map((productItem) => (
@@ -553,10 +561,21 @@ export function ProductList({
                               ))}
                             </div>
                           </td>
-                          <td data-label="Consumido">{formatCurrency(totalConsumed)}</td>
-                          <td data-label="Abonado">{formatCurrency(totalPaid)}</td>
-                          <td data-label="Saldo pendiente">{formatCurrency(pendingBalance)}</td>
-                          <td data-label="Acciones">
+                          <td data-label="Consumido" className="product-list__col--num product-list__amount--consumed">
+                            {formatCurrency(totalConsumed)}
+                          </td>
+                          <td
+                            data-label="Abonado"
+                            className={`product-list__col--num ${
+                              totalPaid > 0 ? 'product-list__amount--paid' : 'product-list__amount--muted'
+                            }`}
+                          >
+                            {formatCurrency(totalPaid)}
+                          </td>
+                          <td data-label="Saldo pendiente" className="product-list__col--num product-list__amount--pending">
+                            {formatCurrency(pendingBalance)}
+                          </td>
+                          <td data-label="Acciones" className="product-list__col--actions">
                             <div className="product-list__row-actions">
                               <button
                                 type="button"

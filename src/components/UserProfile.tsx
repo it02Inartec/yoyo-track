@@ -99,7 +99,12 @@ export function UserProfile({ onClose, onLogout, username }: UserProfileProps) {
       <div className="profile-modal">
         <header className="profile-modal__header">
           <h3 className="profile-modal__title">Ajustes de Seguridad</h3>
-          <button className="profile-modal__close-btn" type="button" onClick={onClose}>
+          <button
+            className="profile-modal__close-btn"
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar ventana"
+          >
             &times;
           </button>
         </header>
